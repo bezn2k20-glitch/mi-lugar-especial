@@ -1,0 +1,204 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.unselectable {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* PANTALLA DE BLOQUEO */
+#lock-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+              url('lovebloqueo.JPG') no-repeat center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  color: white;
+  transition: opacity 0.8s ease, visibility 0.8s;
+  pointer-events: auto !important;
+}
+
+.lock-card {
+  max-width: 320px;
+  width: 90%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 100000;
+  pointer-events: auto !important;
+}
+
+/* CONTENEDOR DEL PIN */
+.pin-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.pin-display {
+  font-size: 1.6rem;
+  letter-spacing: 6px;
+  min-width: 120px;
+  text-align: center;
+  font-family: monospace;
+  color: white;
+}
+
+.btn-toggle-eye {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.3rem;
+  cursor: pointer !important;
+  outline: none;
+  padding: 5px;
+  pointer-events: auto !important;
+}
+
+.btn-toggle-eye:hover {
+  color: white;
+}
+
+/* TECLADO NUMÉRICO Y BOTONES */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 55px);
+  gap: 12px;
+  justify-content: center;
+  position: relative;
+  z-index: 100001 !important;
+  pointer-events: auto !important;
+}
+
+.btn-key {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer !important;
+  backdrop-filter: blur(5px);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+  z-index: 100002 !important;
+  pointer-events: auto !important;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-key * {
+  pointer-events: none !important;
+}
+
+.btn-key:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.btn-key:active, .btn-key.active {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(0.92);
+}
+
+/* CONTENIDO PRINCIPAL */
+#main-content {
+  display: none;
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), 
+              url('love.jpeg') no-repeat center center fixed;
+  background-size: cover;
+  color: white;
+  padding-bottom: 60px;
+}
+
+.counter-box {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.time-unit {
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+.time-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* TARJETAS INTERACTIVAS (FLIP CARDS) */
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  max-width: 220px;
+  height: 220px;
+  margin: 0 auto;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.flip-card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.flip-card-back {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  font-size: 0.85rem;
+}
